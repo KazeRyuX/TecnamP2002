@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12394c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="P2002 Checklist"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Tecnam P-2002 · Normal Procedures</title>
+<style>
+
+:root{
+  color-scheme:light;
+  --navy:#173b57;
+  --blue:#287fb5;
+  --blue-soft:#eaf3f9;
+  --bg:#f4f7fa;
+  --surface:#ffffff;
+  --line:#e1e8ee;
+  --ink:#1d2b36;
+  --muted:#71808d;
+  --green:#23845b;
+  --shadow:0 5px 18px rgba(24,54,78,.055);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  background:var(--surface);color:var(--navy);
+  padding:22px max(18px,calc((100vw - 760px)/2)) 18px;
+  position:sticky;top:0;z-index:5;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 3px 12px rgba(24,54,78,.045);
+}
+header h1{font-size:21px;letter-spacing:.045em;font-weight:800;margin:0 0 5px}
+header p{margin:0;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.13em}
+main{max-width:760px;margin:auto;padding:18px 14px 42px}
+.progressbox,.panel{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)
+}
+.progressrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:750}
+#percent{font-size:27px;color:var(--blue);font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:9px;margin:12px 0 10px;border:0;border-radius:20px;overflow:hidden;accent-color:var(--blue)}
+progress::-webkit-progress-bar{background:#e8eef3;border-radius:20px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#287fb5,#56a6d2);border-radius:20px}
+progress::-moz-progress-bar{background:var(--blue);border-radius:20px}
+.small{font-size:12px;color:var(--muted);font-weight:550}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 12px}
+button{
+  appearance:none;border:1px solid #d5e0e8;background:#fff;color:var(--navy);
+  border-radius:11px;padding:11px 14px;font-weight:700;font-size:13px;
+  min-height:42px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s
+}
+button:active{transform:scale(.98)}
+#reset{color:#536575;background:#fff}
+#reset:hover{background:#f8fafc;border-color:#b9c9d5}
+.tabs{
+  display:flex;gap:5px;margin:12px 0 16px;padding:5px;
+  background:#e9eff4;border:1px solid #e0e8ee;border-radius:14px
+}
+.tabs button{flex:1;border:0;background:transparent;color:#607181;border-radius:10px}
+.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 7px rgba(24,54,78,.09)}
+section{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:15px;margin:11px 0;overflow:hidden;box-shadow:var(--shadow)
+}
+summary{
+  list-style:none;padding:16px 17px;cursor:pointer;background:#fff;
+  font-weight:800;color:var(--navy);font-size:14px;
+  display:flex;flex-direction:column;gap:5px;
+  border-bottom:1px solid transparent;position:relative
+}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";position:absolute;right:17px;top:15px;color:var(--blue);font-size:18px;font-weight:500}
+details[open]>summary{background:#f8fbfd;border-bottom-color:var(--line)}
+details[open]>summary:after{content:"−"}
+.smeta{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
+.item{
+  display:flex;gap:13px;align-items:center;padding:13px 15px;
+  border-bottom:1px solid #edf1f4;min-height:54px;background:#fff;
+  cursor:pointer;transition:background .12s
+}
+.item:last-child{border-bottom:0}
+.item:active{background:#f7fafc}
+.item input{
+  width:21px;height:21px;accent-color:var(--blue);flex:none;
+  margin:0;cursor:pointer
+}
+.item .name{font-weight:650;font-size:13px;line-height:1.35}
+.item .value{
+  margin-left:auto;text-align:right;font-size:12px;font-weight:750;
+  color:#42647b;max-width:46%;line-height:1.35
+}
+.item.done{background:#f7fbf9}
+.item.done .name,.item.done .value{text-decoration:line-through;color:#9aa8a2}
+.note{
+  background:#fff;border:1px solid var(--line);border-left:4px solid #d9a441;
+  border-radius:12px;padding:13px 14px;font-size:12px;line-height:1.55;
+  margin:12px 0;color:#52616d
+}
+.note b{color:var(--navy)}
+.note:nth-of-type(2){border-left-color:var(--blue)}
+#frequencies h2{margin:0 0 7px;color:var(--navy);font-size:18px}
+.freqrow{
+  display:flex;justify-content:space-between;gap:16px;padding:13px 5px;
+  border-bottom:1px solid #edf1f4;font-size:13px;font-weight:700
+}
+.freqrow:last-child{border:0}
+.freqrow span:last-child{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:800}
+footer{text-align:center;color:#8a98a2;font-size:11px;padding:18px 8px}
+[hidden]{display:none!important}
+@media(min-width:600px){
+  main{padding:22px 18px 48px}
+  .item{padding:14px 18px}
+  summary{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+
+</style></head><body>
+<header><h1>TECNAM P-2002</h1><p>NORMAL PROCEDURES&nbsp;&nbsp;·&nbsp;&nbsp;CHECKLIST</p></header>
+<main>
+<div class="progressbox"><div class="progressrow"><span>Progreso de la checklist</span><span id="percent">0%</span></div><progress id="bar" max="100" value="0"></progress><div class="progressrow small"><span id="count">0 puntos marcados</span><span id="remaining">0 pendientes</span></div></div>
+<div class="actions"><button id="reset">Reiniciar checklist</button></div>
+<div class="tabs"><button class="active" data-tab="checklist">Procedimientos</button><button data-tab="frequencies">Frecuencias</button></div>
+<div id="checklist"></div>
+<div id="frequencies" hidden class="panel"><h2>Frecuencias</h2><p class="small">Transcripción de la página 3 del documento original.</p><div id="freqList"></div></div>
+<div class="note"><b>Nota del documento:</b> Si ambos depósitos están llenos, despegar con el depósito izquierdo. La indicación aparece en Before Start y Ground Check.</div>
+<div class="note"><b>Importante:</b> Esta adaptación es una ayuda de consulta y seguimiento. No sustituye al POH ni a la checklist aprobada y vigente de la aeronave concreta. Verifica los procedimientos y valores con la documentación actual de la aeronave y las instrucciones de tu instructor/operador. El progreso se guarda localmente en este navegador.</div>
+<footer>TECNAM P-2002&nbsp; · &nbsp;NORMAL PROCEDURES</footer>
+</main>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }
+</script>
+<script>
+const sections=[["Personal checklist – I’M SAFE", 2, [["ILLNESS", "I"], ["MEDICATION", "M"], ["STRESS", "S"], ["ALCOHOL", "A"], ["FATIGUE", "F"], ["EMOTION", "E"]]], ["Document checklist – ARROWIN", 2, [["AIRWORTHINESS CERTIFICATE", "A"], ["RADIO STATION LICENCE", "R"], ["REGISTRATION CERTIFICATE", "R"], ["OPERATING LIMITATIONS (POH)", "O"], ["WEIGHT AND BALANCE", "W"], ["INSURANCE CERTIFICATE", "I"], ["NAVIGATION CHARTS", "N"]]], ["Safety Cockpit", 4, [["WINGS AND ENGINE", "DRAIN"], ["PARKING BRAKE", "ON"], ["CHOCKS, ROPES AND PITOT COVER", "REMOVE"], ["SEATS POSITION", "BACK"], ["FIRE EXTINGUISHER", "CHECK"], ["FIRST AID KIT", "CHECK"], ["IGNITION", "OFF AND KEYS EXTRACTED"], ["BREAKERS", "ALL IN"], ["ELECTRIC EQUIPMENT", "OFF"], ["MASTER BATTERY", "ON"], ["FUEL QUANTITY", "CHECK"], ["STALL WARNING", "CHECK"], ["PITOT HEAT", "CHECK"], ["STALL WARNING", "CHECK"], ["NAV, STROBE, LANDING LIGHTS", "TEST"], ["ALL SWITCHES", "OFF"], ["FLAPS", "DOWN"], ["MASTER BATTERY", "OFF"], ["ELTM", "ARM"]]], ["Exit Walkaround – Left and Right Wing", 5, [["WING FLAP", "CHECK"], ["AILERON AND HINGES", "CHECK"], ["WING TIP AND LIGHTS", "CHECK"], ["WING UPPER SURFACE", "CHECK"], ["LEADING EDGE", "CHECK"], ["FUEL", "CHECK"], ["FUEL VENT", "CHECK"], ["PITOT (LEFT WING ONLY)", "CHECK"], ["MAIN GEAR AND BRAKES", "CHECK"]]], ["Exit Walkaround – Nose", 5, [["NOSE GEAR CONDITION", "CHECK"], ["ENGINE COWLING", "CHECK"], ["PROPELLER AND SPINNER", "CHECK"], ["ENGINE MOUNT AND EXHAUST", "CHECK"], ["OIL QUANTITY", "CHECK"], ["RADIATOR", "CHECK"], ["CANOPY", "CLEAN"]]], ["Fuselage and Tail", 6, [["FUSELAGE", "CHECK"], ["ANTENNAS", "CHECK"], ["VERTICAL TAIL UNIT", "CHECK"], ["HORIZONTAL TAIL UNIT", "CHECK"], ["TRIM", "CHECK"], ["BATTERY COMPARTMENT", "CHECK"]]], ["Before Start", 6, [["PITOT COVER", "CHECK"], ["SEATS", "ADJUSTED AND LOCKED"], ["FUEL SELECTOR", "LESS FULL*"], ["BRAKES", "USE"], ["PARKING BRAKE", "ON"], ["BREAKERS", "ALL IN"], ["ELECTRICAL EQUIPMENT", "CHECK OFF"], ["CARBURETTOR HEAT", "CHECK OFF"], ["CANOPY", "CLOSED AND LOCKED (X3)"]]], ["Engine Start", 7, [["MASTER BATTERY", "ON"], ["FUEL PUMP", "ON AND CHECK PRESSURE"], ["FUEL PUMP", "OFF"], ["CHOKE", "AS REQUIRED"], ["THROTTLE", "IDLE"], ["STROBE LIGHTS", "ON"], ["PROPELLER AREA", "CLEAR"], ["IGNITION SWITCH", "START"]]], ["After Start", 7, [["THROTTLE", "1000 RPM"], ["CHOKE", "OFF"], ["OIL PRESS", "GREEN IN 30″"], ["GENERATOR SWITCH", "ON"], ["GENERATOR SWITCH LIGHT", "CHECK OFF"], ["MAGNETOS", "CHECK BOTH"], ["ENGINE INSTRUMENTS", "CHECK GREEN"], ["FLIGHT INSTRUMENTS", "CHECK"], ["DIRECTIONAL GYRO", "CHECK AND SET"], ["PITCH TRIM", "CHECK"], ["FLAPS", "UP"], ["FLIGHT CONTROLS", "CHECK"], ["AVIONIC MASTER", "ON"], ["COMMUNICATIONS", "ON AND SET FREQ"], ["TRANSPONDER", "STAND BY"], ["NAVIGATION LIGHTS", "ON"], ["BREAKERS", "ALL IN"], ["ATIS", "OBTAINED"], ["TAKE OFF BRIEFING", "COMPLETED"], ["TAXI CLEARANCE", "OBTAINED"], ["ALTIMETER", "SET QNH AND CHECK"], ["TRANSPONDER", "SET"], ["SEAT BELTS", "FASTENED"]]], ["Taxi", 8, [["LANDING LIGHT", "ON"], ["AREA", "CLEAR"], ["PARKING BRAKE", "OFF"], ["RUDDER", "FULL MOVEMENT"], ["BRAKES", "CHECK"], ["FLIGHT INSTRUMENTS", "CHECK"]]], ["Ground Check", 9, [["PARKING BRAKE", "ON"], ["LANDING LIGHT", "OFF"], ["FUEL SELECTOR", "FULLEST*"], ["ENGINE PARAMETERS", "CHECK GREEN"], ["CARBURETTOR HEAT", "CHECK OFF"], ["CHOKE", "CHECK OFF"], ["THROTTLE", "1640 RPM"], ["MAGNETOS", "CHECK"], ["MAXIMUM MAGNETO DROP", "130 RPM"], ["MAXIMUM DIFFERENCE", "50 RPM"], ["AMMETER", "CHECK"], ["SUCTION", "CHECK GREEN"], ["THROTTLE", "IDLE"], ["CARBURETTOR HEAT", "CHECK OFF"], ["CHOKE", "CHECK OFF"], ["ENGINE PARAMETERS", "CHECK GREEN"], ["THROTTLE", "1000 RPM"]]], ["Before Take-off", 10, [["FLAPS", "SET FOR TAKE OFF"], ["FUEL SELECTOR", "CHECK FULLEST"], ["CARBURETTOR HEAT", "CHECK OFF"], ["CHOKE", "CHECK OFF"], ["IGNITION SWITCH", "CHECK BOTH"], ["TRIM", "SET"], ["ALTIMETERS", "CHECK"], ["CANOPY", "CHECK CLOSED"], ["SEATS", "ADJUSTED AND LOCKED"], ["SAFETY HARNESS", "FASTENED"], ["CLEARANCE", "OBTAINED"]]], ["Entering Runway", 10, [["FINAL", "CLEAR"], ["PARKING BRAKE", "OFF"], ["LANDING LIGHT", "ON"], ["TRANSPONDER", "ALT"], ["FUEL PUMP", "ON"], ["DIRECTIONAL GYRO", "SET"]]], ["Take-off", 11, [["THROTTLE", "FULL OPEN"], ["ROTATION", "42 KIAS"], ["LIFT OFF", "55 KIAS"], ["INITIAL CLIMB", "65 KIAS"]]], ["After Take-off – 500 feet AGL", 11, [["AIRSPEED", "70 KIAS"], ["FLAPS", "RETRACT"], ["FUEL PUMP", "OFF"], ["(LEAVING ATZ / CTR) LANDING LIGHT", "OFF"]]], ["Cruise", 11, [["THROTTLE", "AS NECESSARY"], ["ENGINE PARAMETERS", "CHECK GREEN"], ["ALTIMETERS", "SET"], ["FUEL BALANCE", "CHECK"], ["TRIM", "AS NECESSARY"]]], ["Before Descent", 12, [["ATIS", "RECEIVED"], ["APPROACH BRIEFING", "COMPLETED"], ["THROTTLE", "AS REQUIRED"], ["AIRSPEED", "80 KIAS"], ["COMMUNICATION / NAVIGATION RADIOS", "SET"], ["CARBURETTOR HEAT", "AS REQUIRED"], ["CHOKE", "CHECK OFF"], ["ALTIMETERS", "SET"], ["ENGINE PARAMETERS", "CHECK GREEN"]]], ["Approach", 12, [["BREAKERS", "ALL IN"], ["LANDING LIGHT", "ON"], ["FUEL SELECTOR", "FULLEST"], ["CARBURETTOR HEAT", "AS REQUIRED"], ["CHOKE", "CHECK OFF"], ["ALTIMETER", "SET"], ["SAFETY HARNESS", "CHECK"], ["BRAKES", "CHECK PRESSURE"]]], ["Landing", 13, [["FUEL PUMP", "ON"], ["LANDING LIGHT", "CHECK ON"], ["FLAPS", "AS REQUIRED"]]], ["Final", 13, [["CARBURETTOR HEAT", "OFF"], ["CHOKE", "CHECK OFF"], ["LANDING CLEARANCE", "OBTAIN"], ["AIRSPEED FLAPS 0", "70 KIAS"], ["AIRSPEED FLAPS TAKE OFF", "65 KIAS"], ["AIRSPEED FLAPS FULL", "60 KIAS"]]], ["Go Around", 13, [["THROTTLE", "MAXIMUM"], ["AIRSPEED FLAPS UP", "70 KIAS"], ["AIRSPEED FLAPS TO", "65 KIAS"], ["FLAPS", "IF FULL, RETRACT TO TAKE OFF"], ["AT 500 AGL", "FLAPS UP"], ["FUEL PUMP", "OFF"], ["ATC", "NOTIFY"]]], ["Runway Vacated", 14, [["FLAPS", "RETRACTED"], ["TRANSPONDER", "OFF"], ["FUEL PUMP", "OFF"], ["NOT NECESSARY EQUIPMENT", "OFF"]]], ["Engine Shutdown", 14, [["PARKING BRAKE", "ON"], ["LANDING LIGHT", "OFF"], ["ELECTRICAL EQUIPMENT", "OFF"], ["NAV LIGHTS", "OFF"], ["AVIONIC MASTER", "OFF"], ["TRIM", "NEUTRAL"], ["THROTTLE", "IDLE"], ["MAGNETOS", "OFF AND KEYS REMOVED"], ["STROBE LIGHT", "OFF"], ["MASTER BATTERY AND GENERATOR", "OFF"], ["SEATS POSITION", "BACK"], ["PITOT COVER", "SET"], ["CHOKES", "SET"], ["ROPES", "SET"], ["SUNSHIELD", "SET"]]]];
+const frequencies=[["EMER", "121,500"], ["LECU TWR", "118,705"], ["LECU GND", "121,805"], ["LECU ATIS", "118,230"], ["LECU BACK UP", "122,500"], ["AIR TO AIR", "131,975"], ["LEMD (depart)", "124,230"], ["LEMT", "123,500"], ["LEOC", "122,600"], ["LELT", "123,375"], ["LEFM", "123,400"], ["LETG", "123,400"], ["LERM", "123,325"], ["LECV", "123,225"], ["Brunete", "131,125"], ["El Pardillo", "131,130"], ["Camarenilla", "129,975"], ["Almorox", "123,425"], ["VOR NVS", "114,950"], ["VOR TLD", "113,200"], ["VOR VTB", "112,700"], ["VOR CNR", "117,300"], ["NDB CVT", "417"]];
+const key='tecnam-p2002-checklist-v1';
+let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){state={}}
+const root=document.getElementById('checklist');
+sections.forEach((s,si)=>{
+ const d=document.createElement('details');d.open=si<3;
+ const sum=document.createElement('summary');sum.innerHTML=`${s[0]}<span class="smeta">Página ${s[1]} · <span id="sec-${si}">0/${s[2].length}</span> completados</span>`;d.appendChild(sum);
+ s[2].forEach((it,ii)=>{
+  const id=`${si}-${ii}`,row=document.createElement('label');row.className='item'+(state[id]?' done':'');
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[id];cb.addEventListener('change',()=>{state[id]=cb.checked;row.classList.toggle('done',cb.checked);save();update();});
+  const name=document.createElement('span');name.className='name';name.textContent=it[0];
+  const val=document.createElement('span');val.className='value';val.textContent=it[1];
+  row.append(cb,name,val);d.appendChild(row);
+ });root.appendChild(d);
+});
+function save(){localStorage.setItem(key,JSON.stringify(state))}
+function update(){
+ let total=0,done=0;
+ sections.forEach((s,si)=>{let n=0;s[2].forEach((_,ii)=>{total++;if(state[`${si}-${ii}`]){done++;n++}});document.getElementById(`sec-${si}`).textContent=`${n}/${s[2].length}`;});
+ const pct=total?Math.round(done/total*100):0;document.getElementById('percent').textContent=pct+'%';document.getElementById('bar').value=pct;document.getElementById('count').textContent=`${done} de ${total} puntos marcados`;document.getElementById('remaining').textContent=`${total-done} pendientes`;
+}
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('¿Reiniciar todos los puntos de la checklist?')){state={};save();document.querySelectorAll('.item input').forEach(cb=>{cb.checked=false;cb.closest('.item').classList.remove('done')});update();}});
+const fl=document.getElementById('freqList');frequencies.forEach(([n,f])=>{const r=document.createElement('div');r.className='freqrow';const a=document.createElement('span');a.textContent=n;const b=document.createElement('span');b.textContent=f;r.append(a,b);fl.appendChild(r)});
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));document.getElementById('checklist').hidden=btn.dataset.tab!=='checklist';document.getElementById('frequencies').hidden=btn.dataset.tab!=='frequencies';}));
+update();
+</script></body></html>
